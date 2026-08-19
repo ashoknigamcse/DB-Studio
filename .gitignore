@@ -1,0 +1,11 @@
+# Local runtime data - the embedded H2 metadata store and any synced local database replicas.
+# Each developer/deployment builds its own; none of this belongs in version control.
+backend/data/
+
+# Ad-hoc dev server logs (backend.log, frontend.log, backend-run*.log, ...)
+*.log
+
+# Claude Code session/config directory
+.claude/
+
+# Backend and frontend each have their own .gitignore for target/, node_modules/, dist/, etc.

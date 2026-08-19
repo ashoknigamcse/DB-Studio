@@ -1,0 +1,13 @@
+:root {
+  color-scheme: dark;
+  font: 14px/1.5 -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+body {
+  margin: 0;
+}

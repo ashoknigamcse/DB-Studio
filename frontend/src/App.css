@@ -1,0 +1,3375 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #0f1115;
+  color: #e4e6eb;
+}
+
+button {
+  cursor: pointer;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+button:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+input,
+select {
+  background: #1a1d24;
+  border: 1px solid #333844;
+  color: #e4e6eb;
+  border-radius: 4px;
+  padding: 0.4rem 0.5rem;
+  font-size: 0.9rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.4rem 0.6rem;
+  border-bottom: 1px solid #262a33;
+}
+
+th {
+  color: #9aa4b2;
+  font-weight: 600;
+}
+
+.full-page-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+/* --- Landing page ("/") ---------------------------------------------------------------------------
+ * Full-bleed, alternating-band marketing/sign-in page in the spirit of code.visualstudio.com's homepage:
+ * a full-viewport hero, then big-narrative sections paired with a visual, then breadth grids, closing on
+ * a real, live public dashboard rather than a static screenshot. Every direct child of .landing-page is a
+ * full-width <section> (its own background); `.landing-container` inside caps content at a readable
+ * max-width - this is what keeps the page reading as full-screen bands instead of a column of boxes
+ * floating in empty space. See LoginPage.tsx. */
+.landing-page {
+  min-height: 100vh;
+  background: #0f1115;
+}
+
+.landing-band,
+.landing-hero-band {
+  width: 100%;
+  padding: 6rem 2rem;
+}
+
+.landing-band-a { background: #0f1115; }
+.landing-band-b { background: #12141a; }
+
+.landing-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.landing-hero-band {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(ellipse 900px 600px at 15% -10%, rgba(91, 155, 247, 0.16), transparent 60%),
+    radial-gradient(ellipse 700px 500px at 100% 10%, rgba(247, 163, 91, 0.1), transparent 55%),
+    #0f1115;
+}
+
+.landing-hero {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 4rem;
+  align-items: center;
+}
+
+.landing-hero-copy .db-logo {
+  margin-bottom: 2rem;
+}
+
+.landing-hero-copy h1 {
+  font-size: 3.2rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0 0 1.25rem;
+}
+
+.landing-hero-copy p {
+  color: #9aa4b2;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  margin: 0 0 1.75rem;
+  max-width: 46ch;
+}
+
+.landing-hero-cta {
+  display: inline-block;
+  color: #cbd2dc;
+  text-decoration: none;
+  font-size: 0.95rem;
+  border-bottom: 1px solid #333844;
+  padding-bottom: 2px;
+}
+
+.landing-hero-cta:hover {
+  color: #e5e7eb;
+  border-color: #5b9bf7;
+}
+
+.landing-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.landing-section-reverse {
+  direction: rtl;
+}
+
+.landing-section-reverse > * {
+  direction: ltr;
+}
+
+.landing-section-copy h2 {
+  font-size: 1.9rem;
+  line-height: 1.25;
+  margin: 0 0 1rem;
+}
+
+.landing-section-copy p {
+  color: #9aa4b2;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  margin: 0;
+  max-width: 42ch;
+}
+
+.landing-section-copy-center {
+  max-width: 640px;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+
+.landing-section-copy-center p {
+  max-width: none;
+}
+
+.landing-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+  opacity: 0.6;
+}
+
+.landing-hero-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* --- How-to guide page (HowToPage.tsx) --------------------------------------------------------------- */
+
+.howto-header {
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid #1a1d24;
+}
+
+.howto-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.howto-chapter-title {
+  font-size: 1.5rem;
+  margin: 0 0 2rem;
+  text-align: center;
+}
+
+.howto-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+.howto-step {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+
+.howto-step-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: #161920;
+  border: 1px solid #232833;
+}
+
+.howto-step-icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.howto-step h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+}
+
+.howto-step p {
+  margin: 0;
+  color: #9aa4b2;
+  line-height: 1.6;
+  font-size: 0.92rem;
+}
+
+.howto-cta-row {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .landing-hero,
+  .landing-section {
+    grid-template-columns: 1fr;
+  }
+  .landing-section-reverse {
+    direction: ltr;
+  }
+  .landing-band,
+  .landing-hero-band {
+    padding: 3.5rem 1.5rem;
+  }
+  .landing-hero-copy h1 {
+    font-size: 2.2rem;
+  }
+}
+
+/* --- Logo (DbStudioLogo.tsx) ------------------------------------------------------------------------ */
+
+.db-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.db-logo-wordmark {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #e5e7eb;
+  letter-spacing: -0.01em;
+}
+
+/* --- Landing page mockup panels (LandingMockups.tsx) ------------------------------------------------ */
+
+.landing-mockup {
+  background: #161920;
+  border: 1px solid #232833;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.6);
+}
+
+.landing-mockup-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 0.8rem;
+  background: #161920;
+  border-bottom: 1px solid #232833;
+}
+
+.landing-mockup-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2a2f3a;
+}
+
+.landing-mockup-titlebar-label {
+  margin-left: 0.5rem;
+  font-size: 0.75rem;
+  color: #7a8296;
+}
+
+.landing-mockup-body {
+  padding: 1.25rem;
+}
+
+.landing-mockup-conn-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.landing-mockup-conn-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: #161920;
+  border: 1px solid #232833;
+  border-radius: 8px;
+  padding: 0.5rem 0.7rem;
+  font-size: 0.85rem;
+  color: #cbd2dc;
+}
+
+.landing-mockup-conn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #0f1115;
+}
+
+.landing-mockup-conn-icon-pg { background: #5b9bf7; }
+.landing-mockup-conn-icon-my { background: #f7a35b; }
+.landing-mockup-conn-icon-ms { background: #6ee7b7; }
+
+.landing-mockup-conn-badge {
+  margin-left: auto;
+  font-size: 0.68rem;
+  color: #7a8296;
+}
+
+.landing-mockup-sync-arrow {
+  text-align: center;
+  color: #5b9bf7;
+  font-size: 0.8rem;
+  margin: 0.6rem 0;
+}
+
+.landing-mockup-local-replica {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  background: #161920;
+  border: 1px dashed #5b9bf7;
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+}
+
+.landing-mockup-local-icon {
+  font-size: 1.3rem;
+}
+
+.landing-mockup-local-title {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #e5e7eb;
+}
+
+.landing-mockup-local-sub {
+  font-size: 0.72rem;
+  color: #7a8296;
+}
+
+.landing-mockup-qb-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.landing-mockup-qb-canvas {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.landing-mockup-qb-table {
+  background: #161920;
+  border: 1px solid #232833;
+  border-radius: 8px;
+  padding: 0.5rem 0.7rem;
+  min-width: 130px;
+  font-size: 0.78rem;
+}
+
+.landing-mockup-qb-table-title {
+  font-weight: 700;
+  color: #e5e7eb;
+  margin-bottom: 0.3rem;
+}
+
+.landing-mockup-qb-table-col {
+  color: #9aa4b2;
+  padding: 0.1rem 0;
+}
+
+.landing-mockup-qb-join {
+  color: #f7a35b;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.landing-mockup-qb-sql {
+  background: #0f1115;
+  border: 1px solid #232833;
+  border-radius: 8px;
+  padding: 0.75rem 0.9rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  line-height: 1.7;
+  color: #cbd2dc;
+}
+
+.landing-mockup-sql-kw {
+  color: #5b9bf7;
+  font-weight: 600;
+}
+
+/* --- Landing page chart gallery (ChartGalleryShowcase.tsx) ------------------------------------------ */
+
+.landing-chart-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.landing-chart-gallery-group {
+  background: #161920;
+  border: 1px solid #232833;
+  border-radius: 12px;
+  padding: 1.1rem 1.2rem 1.3rem;
+}
+
+.landing-chart-gallery-group-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #e5e7eb;
+  margin-bottom: 0.9rem;
+}
+
+.landing-chart-gallery-group-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.landing-chart-gallery-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  width: 76px;
+  text-align: center;
+}
+
+.landing-chart-gallery-tile-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+}
+
+.landing-chart-gallery-tile-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.landing-chart-gallery-tile-label {
+  font-size: 0.62rem;
+  color: #9aa4b2;
+  line-height: 1.15;
+}
+
+/* --- Landing page live dashboard embed (PublicDashboardEmbed.tsx) ----------------------------------- */
+
+.landing-embed {
+  background: #161920;
+  border: 1px solid #232833;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.6);
+}
+
+.landing-embed-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1.2rem;
+  background: #161920;
+  border-bottom: 1px solid #232833;
+}
+
+.landing-embed-name {
+  font-weight: 600;
+  color: #e5e7eb;
+}
+
+.landing-embed-header a {
+  color: #5b9bf7;
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+
+.landing-embed-header a:hover {
+  text-decoration: underline;
+}
+
+.landing-embed-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  padding: 1.2rem;
+}
+
+.landing-embed-tile {
+  background: #161920;
+  border: 1px solid #232833;
+  border-radius: 8px;
+  padding: 0.75rem;
+  min-height: 220px;
+}
+
+.landing-embed-tile-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #9aa4b2;
+  margin-bottom: 0.4rem;
+}
+
+.login-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: #161920;
+  border: 1px solid #232833;
+  padding: 2.5rem;
+  border-radius: 14px;
+  width: 320px;
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.6);
+}
+
+.login-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  color: #9aa4b2;
+}
+
+/* --- Feature showcase (left panel) --------------------------------------------------------------- */
+
+.feature-showcase {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+  max-width: 340px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.feature-showcase-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #e5e7eb;
+  align-self: flex-start;
+}
+
+.feature-showcase-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: #2563eb;
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.feature-showcase-slide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  animation: showcase-fade-in 0.5s ease;
+  min-height: 260px;
+}
+
+@keyframes showcase-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.feature-showcase-icon {
+  padding: 1.25rem;
+  border-radius: 50%;
+  background: #1a1d24;
+  border: 1px solid #232833;
+}
+
+.feature-showcase-slide h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #e5e7eb;
+}
+
+.feature-showcase-slide p {
+  margin: 0;
+  color: #9aa4b2;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.feature-showcase-dots {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.feature-showcase-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border-radius: 50%;
+  background: #2a2f3a;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.feature-showcase-dots button.active {
+  background: #2563eb;
+  transform: scale(1.3);
+}
+
+/* --- Public dashboard gallery (center panel) ------------------------------------------------------ */
+
+.public-gallery {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.public-gallery h2 {
+  margin: 0 0 0.2rem;
+}
+
+.public-gallery-grid {
+  justify-content: center;
+}
+
+.public-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.public-gallery-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  background: #161920;
+  border: 1px solid #232833;
+  border-radius: 10px;
+  padding: 1rem;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.public-gallery-card:hover {
+  border-color: #2563eb;
+  transform: translateY(-2px);
+}
+
+.public-gallery-card-icon {
+  font-size: 1.4rem;
+}
+
+.public-gallery-card-name {
+  font-weight: 600;
+  color: #e5e7eb;
+}
+
+.public-gallery-card-updated {
+  font-size: 0.72rem;
+  color: #6b7280;
+}
+
+.public-gallery-empty {
+  margin-top: 1rem;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* Three real grid columns - auto | 1fr | auto - not flex-with-margin-tricks: .topbar-start (brand + left
+ * tabs) and .topbar-end (right tabs + connection picker/user) each size to exactly their own content, and
+ * .topbar-center (search) gets whatever's left between them and centers itself within it. This is what
+ * actually guarantees the two side groups can never overlap the middle one - a flex row centered via
+ * position:absolute has no such guarantee, since the true viewport-center isn't the same point as the
+ * midpoint between two DIFFERENTLY-sized side groups (which is what broke the earlier attempt). */
+.topbar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1.5rem;
+  background: #161920;
+  border-bottom: 1px solid #262a33;
+}
+
+.topbar-start,
+.topbar-end {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.topbar-center {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.brand {
+  display: inline-flex;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand .db-logo-wordmark {
+  font-size: 1.05rem;
+}
+
+/* Split into two separate <nav> groups either side of the search column - .nav-left in topbar-start,
+ * .nav-right in topbar-end - rather than one long nav that would have to be artificially capped/scrolled to
+ * stay clear of a centered search box. The overflow-x/mask below are a defensive fallback for an unusually
+ * narrow window; on any normal one neither ever triggers since each half is small on its own. */
+.nav {
+  display: flex;
+  gap: 0.15rem;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, black calc(100% - 20px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, black calc(100% - 20px), transparent 100%);
+}
+
+.nav::-webkit-scrollbar {
+  display: none;
+}
+
+/* width:100% (not shrink-to-content) so this actually fills .topbar-center's real grid-track width -
+ * without it, a flex child hugs its own content instead of the space it was given, and .global-search-box's
+ * width:100% below would resolve against that too-small hugged size instead of the track's true width,
+ * defeating its own ability to shrink gracefully on a narrower window. */
+.global-search {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.global-search-box {
+  position: relative;
+  width: min(320px, 100%);
+  min-width: 0;
+}
+
+.global-search-icon {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.8rem;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.global-search-box input {
+  width: 100%;
+  padding: 0.4rem 0.75rem 0.4rem 2.1rem;
+  border-radius: 999px;
+  background: #1a1d24;
+  border: 1px solid #2f3542;
+  font-size: 0.85rem;
+}
+
+.global-search-box input:focus {
+  border-color: #2563eb;
+  background: #20242c;
+}
+
+.global-search-dropdown {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  width: 100%;
+  background: #161920;
+  border: 1px solid #2a2f3a;
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  z-index: 200;
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 0.4rem;
+}
+
+.global-search-empty {
+  padding: 0.6rem;
+  font-size: 0.8rem;
+  color: #7a8296;
+}
+
+.global-search-group + .global-search-group {
+  margin-top: 0.4rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid #2a2f3a;
+}
+
+.global-search-group-title {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #7a8296;
+  padding: 0.3rem 0.5rem 0.2rem;
+}
+
+.global-search-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  padding: 0.45rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+}
+
+.global-search-item:hover {
+  background: #232833;
+}
+
+.global-search-item-icon {
+  flex-shrink: 0;
+}
+
+.global-search-item-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  overflow: hidden;
+}
+
+.global-search-item-text span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.global-search-item-text .qb-muted {
+  font-size: 0.7rem;
+}
+
+.nav a {
+  color: #9aa4b2;
+  text-decoration: none;
+  padding: 0.3rem 0.45rem;
+  border-radius: 4px;
+  font-size: 0.87rem;
+  white-space: nowrap;
+}
+
+.nav a.active {
+  background: #2563eb33;
+  color: #e4e6eb;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.connection-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: #9aa4b2;
+  margin-bottom: 1rem;
+}
+
+.connection-picker select {
+  min-width: 220px;
+}
+
+.schema-page-wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.schema-page-wrap > *:last-child {
+  flex: 1;
+  min-height: 0;
+}
+
+.username {
+  color: #9aa4b2;
+  font-size: 0.85rem;
+}
+
+.content {
+  flex: 1;
+  overflow: auto;
+  padding: 1.5rem;
+}
+
+.connections-page {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.builtin-badge {
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  background: #2a3140;
+  color: #9aa4b2;
+  font-size: 0.7rem;
+  vertical-align: middle;
+}
+
+.sync-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 900px;
+}
+
+.sync-mode-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+
+.sync-table-picker {
+  list-style: none;
+  margin: 0 0 0.75rem;
+  padding: 0.5rem;
+  max-height: 240px;
+  overflow-y: auto;
+  border: 1px solid #2a3140;
+  border-radius: 6px;
+}
+
+.sync-table-picker li {
+  padding: 0.2rem 0;
+}
+
+.sync-table-picker label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.connection-form {
+  background: #161920;
+  padding: 1.25rem;
+  border-radius: 8px;
+}
+
+.connections-danger-zone {
+  background: #1a1416;
+  border: 1px solid #7f1d1d;
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+.connections-danger-zone h2 {
+  color: #f87171;
+  margin-top: 0;
+}
+
+.metadata-backups {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #3a2a2a;
+}
+
+.metadata-backups h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  color: #9aa4b2;
+}
+
+.metadata-backups ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.metadata-backups li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+  background: #1a1416;
+  border: 1px solid #3a2a2a;
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+}
+
+.password-confirm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.password-confirm-panel {
+  width: 340px;
+  background: #161920;
+  border: 1px solid #2a2f3a;
+  border-radius: 10px;
+  padding: 1.25rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+.password-confirm-panel h3 {
+  margin: 0 0 0.4rem;
+}
+
+.password-confirm-panel input {
+  width: 100%;
+  margin: 0.75rem 0;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  color: #9aa4b2;
+  /* Grid items default to min-width:auto, which floors a "1fr" column at its content's intrinsic width -
+   * a <select> with long option text (e.g. a table's full column-name list) was silently forcing the whole
+   * .form-grid wider than its container instead of ever actually shrinking to fit, which is what caused the
+   * docked properties panel to need horizontal scrolling. */
+  min-width: 0;
+}
+
+.form-grid label select,
+.form-grid label input {
+  width: 100%;
+  min-width: 0;
+}
+
+.checkbox-label {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 0.5rem !important;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.active-row {
+  background: #2563eb1a;
+}
+
+.row-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.row-actions button {
+  padding: 0.25rem 0.6rem;
+  font-size: 0.8rem;
+}
+
+.error-text {
+  color: #f87171;
+  font-size: 0.85rem;
+  margin: 0.5rem 0;
+}
+
+.success-text {
+  color: #4ade80;
+  font-size: 0.85rem;
+  margin: 0.5rem 0;
+}
+
+.empty-state {
+  color: #6b7280;
+  font-style: italic;
+  padding: 0.5rem 0;
+}
+
+.hint {
+  font-weight: normal;
+  color: #6b7280;
+}
+
+.schema-page {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 1.5rem;
+  height: 100%;
+}
+
+.schema-sidebar {
+  background: #161920;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.table-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+
+.table-list li {
+  padding: 0.4rem 0.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.table-list li:hover {
+  background: #1f232c;
+}
+
+.table-list li.selected {
+  background: #2563eb33;
+}
+
+.table-type {
+  color: #6b7280;
+  font-size: 0.75rem;
+}
+
+.schema-detail {
+  background: #161920;
+  border-radius: 8px;
+  padding: 1.25rem;
+  overflow: auto;
+}
+
+.sql-editor-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sql-editor-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.sql-meta {
+  color: #9aa4b2;
+  font-size: 0.85rem;
+}
+
+.result-grid-wrapper {
+  background: #161920;
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  max-height: 50vh;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Only the row area scrolls - the summary bar (row/column/time count, and for the dashboard TABLE
+ * widget, the page pager merged into it) stays pinned and always visible below it, instead of being
+ * pushed out of view at the bottom of one big scrollable block. */
+.result-grid-scroll {
+  overflow: auto;
+  min-height: 0;
+}
+
+.result-grid-index-col {
+  color: #6b7280;
+  text-align: right;
+  user-select: none;
+  width: 1%;
+  white-space: nowrap;
+}
+
+.result-grid-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #262a33;
+  font-size: 0.78rem;
+  color: #9aa4b2;
+}
+
+.result-grid-summary-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.result-grid-truncated {
+  color: #eab308;
+}
+
+.column-editor table {
+  margin-bottom: 0.75rem;
+}
+
+.column-editor input,
+.column-editor select {
+  width: 100%;
+}
+
+.table-detail-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.table-detail-header button {
+  background: #7f1d1d;
+}
+
+.table-detail-header button:hover {
+  background: #991b1b;
+}
+
+.add-column-form {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0.75rem 0 1.5rem;
+}
+
+.data-browser-page {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 1.5rem;
+  height: 100%;
+}
+
+.data-browser-main {
+  background: #161920;
+  border-radius: 8px;
+  padding: 1.25rem;
+  overflow: auto;
+}
+
+.data-browser-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.data-browser-toolbar h2 {
+  flex: 1;
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.add-row-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: flex-end;
+  background: #1a1d24;
+  padding: 0.75rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+
+.add-row-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.75rem;
+  color: #9aa4b2;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: #9aa4b2;
+}
+
+.result-grid td {
+  cursor: pointer;
+}
+
+.import-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 900px;
+}
+
+.import-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  background: #161920;
+  padding: 1.25rem;
+  border-radius: 8px;
+}
+
+.import-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  color: #9aa4b2;
+}
+
+.import-progress {
+  background: #161920;
+  padding: 1.25rem;
+  border-radius: 8px;
+}
+
+.er-diagram-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: 100%;
+}
+
+.er-diagram-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.er-diagram-canvas {
+  flex: 1;
+  min-height: 500px;
+  background: #161920;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.er-table-node {
+  background: #1a1d24;
+  border: 1px solid #333844;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  overflow: hidden;
+}
+
+.er-table-header {
+  background: #2563eb33;
+  padding: 0.4rem 0.6rem;
+  font-weight: 600;
+  border-bottom: 1px solid #333844;
+}
+
+.er-table-columns {
+  padding: 0.3rem 0;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.er-table-column {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.15rem 0.6rem;
+}
+
+.er-column-type {
+  color: #6b7280;
+}
+
+/* ---- Query Builder: VS Code-style three-pane layout ---- */
+
+.qb-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr 260px;
+  height: 100%;
+  min-height: 0;
+  background: #1e1e1e;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #2b2b2b;
+}
+
+.qb-sidebar {
+  background: #181818;
+  border-right: 1px solid #2b2b2b;
+  overflow-y: auto;
+  padding: 0.5rem 0;
+}
+
+.qb-saved-panel {
+  background: #181818;
+  border-left: 1px solid #2b2b2b;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.qb-saved-header {
+  padding: 0.6rem 0.9rem;
+  cursor: default;
+}
+
+.qb-saved-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+}
+
+.qb-saved-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+  font-size: 0.82rem;
+  border-left: 2px solid transparent;
+}
+
+.qb-saved-item:hover {
+  background: #232323;
+  border-left-color: #2563eb;
+}
+
+.qb-saved-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* .qb-saved-delete.qb-saved-delete (class repeated, not a typo) - same ".dashboard-detail-page button"
+ * specificity issue documented above .qb-remove-btn: this class is also used inside the dashboard's
+ * docked WidgetEditor panel (see WidgetEditor.tsx), where that generic rule would otherwise win. */
+.qb-saved-delete.qb-saved-delete {
+  font-size: 0.7rem;
+  padding: 0.15rem 0.4rem;
+  background: transparent;
+  color: #9aa4b2;
+  opacity: 0;
+  border: 1px solid #3a3f4a;
+}
+
+.qb-saved-item:hover .qb-saved-delete {
+  opacity: 1;
+}
+
+.qb-saved-delete.qb-saved-delete:hover {
+  background: #7f1d1d;
+  color: #fff;
+}
+
+/* Sidebar collapsible sections, VS Code Explorer style */
+
+.sidebar-section {
+  border-bottom: 1px solid #232323;
+}
+
+.sidebar-section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  user-select: none;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #9aa4b2;
+}
+
+.sidebar-section-header:hover {
+  color: #e4e6eb;
+}
+
+.sidebar-chevron {
+  display: inline-block;
+  transition: transform 0.1s;
+  font-size: 0.65rem;
+}
+
+.sidebar-chevron.open {
+  transform: rotate(90deg);
+}
+
+.sidebar-section-title {
+  flex: 1;
+}
+
+.sidebar-section-body {
+  padding: 0.3rem 0.75rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.qb-full-width {
+  width: 100%;
+}
+
+.qb-tree-row {
+  background: #1f1f1f;
+  border: 1px solid #2b2b2b;
+  border-radius: 4px;
+  padding: 0.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.qb-tree-row select,
+.qb-tree-row input {
+  font-size: 0.78rem;
+}
+
+.qb-tree-subrow {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+
+.qb-muted {
+  color: #6b7280;
+  font-size: 0.75rem;
+}
+
+.qb-between-inputs {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.qb-between-inputs input {
+  width: 80px;
+}
+
+.qb-add-btn,
+.qb-remove-btn {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  align-self: flex-start;
+}
+
+/* .qb-remove-btn.qb-remove-btn (the class repeated, not a typo) - same ".dashboard-detail-page button"
+ * specificity issue as .pill-dropdown-trigger and .palette-swatch, but this rule sits BEFORE that one in
+ * the file, so merely tying its specificity (e.g. "button.qb-remove-btn") still loses on source order.
+ * Doubling the class beats it outright (two classes > one class + one tag) regardless of where either
+ * rule is declared - otherwise every "Remove"/"Reset" button paints itself in the current accent color. */
+.qb-remove-btn.qb-remove-btn {
+  background: #3a3f4a;
+}
+
+.qb-remove-btn:hover {
+  background: #7f1d1d;
+}
+
+.qb-column-group {
+  margin-bottom: 0.4rem;
+}
+
+.qb-column-group-title {
+  font-size: 0.72rem;
+  color: #6b7280;
+  text-transform: uppercase;
+  margin-bottom: 0.15rem;
+}
+
+.qb-column-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.1rem 0;
+}
+
+.qb-column-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+}
+
+.qb-column-options {
+  display: flex;
+  gap: 0.3rem;
+  padding-left: 1.4rem;
+}
+
+.qb-column-options select,
+.qb-column-options input {
+  font-size: 0.75rem;
+  padding: 0.2rem 0.3rem;
+}
+
+.qb-order-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: #1f1f1f;
+  border: 1px solid #2b2b2b;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+}
+
+.qb-order-chip button {
+  padding: 0 0.3rem;
+  background: transparent;
+  color: #9aa4b2;
+}
+
+.qb-limit-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: #9aa4b2;
+}
+
+.qb-limit-label input {
+  width: 70px;
+}
+
+/* Center panel */
+
+.qb-center {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.qb-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid #2b2b2b;
+  background: #202020;
+}
+
+.qb-toolbar-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.qb-editing-badge {
+  font-size: 0.78rem;
+  color: #c9a94a;
+  background: #3a331a;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+}
+
+.qb-error {
+  margin: 0.5rem 1rem 0;
+}
+
+.qb-sql-panel {
+  border-bottom: 1px solid #2b2b2b;
+}
+
+.qb-results-panel {
+  flex: 1;
+  overflow: auto;
+  padding: 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+.qb-results-grid {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  align-self: flex-start;
+}
+
+.qb-results-empty {
+  align-self: center;
+  margin: auto;
+}
+
+/* ---- Dashboards ---- */
+
+.dashboards-list-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.dashboards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.dashboard-card {
+  background: #161920;
+  border-radius: 8px;
+  padding: 1.25rem;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.dashboard-card:hover {
+  background: #1a1d24;
+}
+
+.dashboard-card h3 {
+  margin: 0;
+}
+
+.dashboard-card-delete {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  opacity: 0;
+}
+
+.dashboard-card:hover .dashboard-card-delete {
+  opacity: 1;
+}
+
+.dashboard-detail-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.insert-toolbar {
+  display: flex;
+  gap: 0.35rem;
+  border-bottom: none;
+  padding: 0.5rem;
+  background: #161920;
+  border-radius: 8px;
+}
+
+/* MS-Office-style tabbed ribbon (see Ribbon.tsx) - a row of tab labels (File/Edit/Insert/View plus
+ * Charts/Controls/Shapes) where only the active tab's groups are shown below as icon tiles captioned by
+ * group name (like Office's Home-tab "Font"/"Paragraph" groups). New tabs just append to the tab row. */
+.ribbon {
+  background: #161920;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.ribbon-tabs {
+  display: flex;
+  gap: 0.1rem;
+  padding: 0.3rem 0.5rem 0;
+  border-bottom: 1px solid #2a2f3a;
+  overflow-x: auto;
+}
+
+/* .ribbon-tab.ribbon-tab / .ribbon-tile.ribbon-tile (class repeated, not a typo) - same
+ * ".dashboard-detail-page button" specificity issue documented above .qb-remove-btn: that generic rule
+ * paints every plain button with the dashboard's accent color unless out-specificity'd here. */
+.ribbon-tab.ribbon-tab {
+  background: transparent;
+  color: #9aa2b1;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  border-radius: 6px 6px 0 0;
+  white-space: nowrap;
+}
+
+.ribbon-tab.ribbon-tab:hover {
+  background: #1e222b;
+  color: #cbd2dc;
+}
+
+.ribbon-tab.active.ribbon-tab {
+  background: #232833;
+  color: #e5e7eb;
+}
+
+.ribbon-strip {
+  display: flex;
+  align-items: flex-start;
+  padding: 0.4rem 0.6rem 0.3rem;
+  overflow-x: auto;
+}
+
+.ribbon-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 0 0.4rem;
+}
+
+.ribbon-group-tiles {
+  display: flex;
+  flex-direction: row;
+  gap: 2px;
+}
+
+.ribbon-tile.ribbon-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  width: 68px;
+  background: transparent;
+  color: #9aa2b1;
+  padding: 0.3rem 0.2rem;
+  border-radius: 5px;
+  text-align: center;
+}
+
+.ribbon-tile.ribbon-tile:hover:not(:disabled) {
+  background: #232833;
+  color: #e5e7eb;
+}
+
+.ribbon-tile.ribbon-tile:disabled {
+  color: #565d6b;
+}
+
+.ribbon-tile-danger.ribbon-tile-danger {
+  color: #f87171;
+}
+
+.ribbon-tile-danger.ribbon-tile-danger:hover:not(:disabled) {
+  background: rgba(248, 113, 113, 0.12);
+  color: #f87171;
+}
+
+.ribbon-tile-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+}
+
+.ribbon-tile-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.ribbon-tile-label {
+  font-size: 0.65rem;
+  line-height: 1.1;
+}
+
+.ribbon-group-title {
+  font-size: 0.64rem;
+  color: #6b7280;
+  margin-top: 0.25rem;
+  white-space: nowrap;
+}
+
+.ribbon-divider {
+  align-self: stretch;
+  width: 1px;
+  background: #2a2f3a;
+  margin: 0.1rem 0.25rem;
+}
+
+/* .insert-gallery-tile.insert-gallery-tile (class repeated, not a typo) - same ".dashboard-detail-page
+ * button" specificity issue documented above .qb-remove-btn. */
+.insert-gallery-tile.insert-gallery-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  background: transparent;
+  color: #9aa2b1;
+  padding: 0.5rem 0.3rem;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.insert-gallery-tile.insert-gallery-tile:hover {
+  background: #232833;
+  color: #e5e7eb;
+}
+
+.insert-gallery-tile-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  background: #12141a;
+  border: 1px solid #2a2f3a;
+  border-radius: 6px;
+}
+
+.insert-gallery-tile-label {
+  font-size: 0.68rem;
+  line-height: 1.15;
+}
+
+.dashboard-designer-layout {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+
+/* Fixed overlay docked to the viewport's left edge - the same "theme panel" pattern used for the Theme
+ * panel on the right (see .theme-side-panel): floats over the canvas instead of reserving a permanent
+ * flex column, so a wide/scrolled canvas can't push it off-screen, and the canvas gets the full width back
+ * whenever no widget is selected instead of always losing 600px to an empty placeholder. 390px is ~35%
+ * narrower than the old 600px column - .widget-editor/.data-fields-panel below are scaled down to match. */
+.dashboard-props-panel {
+  position: fixed;
+  top: 52px;
+  left: 0;
+  bottom: 0;
+  width: 390px;
+  z-index: 40;
+  overflow-y: auto;
+  background: #161920;
+  padding: 1.25rem;
+  border-right: 1px solid #2a2f3a;
+  box-shadow: 4px 0 16px rgba(0, 0, 0, 0.35);
+}
+
+/* Stacked, not side-by-side: at 390px total (minus padding, ~350px to work with) a 175px/155px split left
+ * every 2-column sub-form inside Setup (e.g. the Blend fields' own Blend source/Table grid) squeezed into
+ * ~80px-wide <select> elements with their text truncated to near-illegibility - a second, nested column
+ * split on top of the outer one. Giving Setup and Data each the panel's full width one above the other
+ * fixes that without giving back the narrower overall panel width. */
+.dashboard-props-panel .widget-editor-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.dashboard-props-panel .widget-editor {
+  min-width: 0;
+  overflow-y: visible;
+}
+
+.dashboard-props-panel .data-fields-panel {
+  max-height: 320px;
+}
+
+/* Without flex:1 + min-height:0 here, the parent's max-height/overflow:hidden above would just hard-clip
+ * whatever doesn't fit (header, search box, AND however many fields happen to reach the cutoff) with no way
+ * to scroll to the rest - this is what actually makes the field list itself the scrollable part, keeping
+ * the header/search bar always visible above it instead. */
+.dashboard-props-panel .data-fields-groups {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.dashboard-designer-layout > .dashboard-canvas-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Fixed overlay docked to the viewport's right edge (not a flex sibling) - the dashboard canvas can be
+ * wider than the viewport and scroll horizontally (see .dashboard-canvas-wrap), so a panel placed inline
+ * in the flex row would get pushed off-screen along with it. Anchoring to the viewport instead guarantees
+ * the Theme panel is always visible the instant it opens, regardless of canvas width or scroll position -
+ * true "click the button, a panel slides in on the right" behaviour, floating over the canvas. */
+.theme-side-panel {
+  position: fixed;
+  top: 52px;
+  right: 0;
+  bottom: 0;
+  width: 320px;
+  z-index: 40;
+  overflow-y: auto;
+  background: #161920;
+  padding: 1.25rem;
+  border-left: 1px solid #2a2f3a;
+  box-shadow: -4px 0 16px rgba(0, 0, 0, 0.35);
+}
+
+.dashboard-detail-page button {
+  background: var(--dash-accent, #2563eb);
+}
+
+.dashboard-canvas {
+  background-color: var(--dash-bg, transparent);
+}
+
+.canvas-widget-titlebar:hover {
+  color: #e5e7eb;
+  background: var(--dash-accent, #232833);
+}
+
+.page-tabs {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-bottom: 1px solid #2a2f3a;
+  padding-right: 220px;
+}
+
+/* The canvas's own Undo/Redo/zoom controls (see DashboardDetailPage/DashboardCanvas) render inside this
+ * same row instead of a separate toolbar strip above the canvas - saves a whole row of vertical space.
+ * Centered on the row itself (not just packed next to the tabs) via absolute positioning + a matching
+ * padding-right above on .page-tabs, so it stays centered regardless of how many page tabs exist instead
+ * of drifting depending on their combined width. */
+.page-tabs .canvas-toolbar {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+}
+
+.page-tabs button {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: 0.5rem 0.9rem;
+  color: #9aa4b2;
+}
+
+.page-tabs button.active {
+  color: #e5e7eb;
+  border-bottom-color: var(--dash-accent, #2563eb);
+}
+
+.page-tabs .page-tab-group {
+  display: flex;
+  align-items: center;
+}
+
+.page-tabs .page-tab-group button + button {
+  margin-left: -0.4rem;
+  padding: 0.5rem 0.4rem;
+  font-size: 0.7rem;
+  color: #6b7280;
+}
+
+.dashboard-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.theme-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+  background: #161920;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+}
+
+/* button.palette-swatch (not just .palette-swatch) - same reason .pill-dropdown-trigger needed it: has to
+ * out-specificity the designer's generic ".dashboard-detail-page button" rule, or every swatch's own
+ * background paints itself in the dashboard's CURRENT accent color instead of staying transparent. */
+button.palette-swatch {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.35rem;
+  background: transparent;
+  border: 1px solid #2a2f3a;
+  border-radius: 8px;
+  padding: 0.4rem;
+}
+
+.palette-swatch:hover {
+  border-color: #2563eb;
+}
+
+.palette-swatch-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border-radius: 6px;
+  padding: 0.4rem;
+}
+
+.palette-swatch-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.palette-swatch-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.palette-swatch-label {
+  font-size: 0.72rem;
+  color: #9aa4b2;
+  text-align: center;
+}
+
+.palette-swatch-custom {
+  position: relative;
+}
+
+.palette-swatch-delete {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 16px;
+  height: 16px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #ef4444;
+  color: #fff;
+  font-size: 0.7rem;
+  line-height: 1;
+}
+
+.palette-swatch-custom:hover .palette-swatch-delete {
+  display: flex;
+}
+
+.theme-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.series-color-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.series-color-row input[type='color'] {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid #2a2f3a;
+  border-radius: 6px;
+}
+
+.theme-panel label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  color: #9aa4b2;
+}
+
+.visibility-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: #232833;
+  color: #9aa4b2;
+}
+
+.visibility-badge-public {
+  background: #16a34a1a;
+  color: #4ade80;
+}
+
+.sharing-panel {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.75rem;
+}
+
+/* Page Settings panel (Setup/Style, matching Looker Studio's "Current Page Settings") - reuses the widget
+ * editor's tab/form-grid/section/actions styling so it looks consistent with the widget properties panel. */
+.page-settings-panel {
+  background: #161920;
+  border: 1px solid #21252f;
+  border-radius: 10px;
+  padding: 1rem;
+  max-width: 420px;
+}
+
+.page-settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.page-settings-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #d5d9e0;
+}
+
+.sharing-visibility-choice {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sharing-link-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.sharing-link-row input {
+  flex: 1;
+  min-width: 240px;
+  font-family: monospace;
+  font-size: 0.8rem;
+}
+
+.dashboard-detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dashboard-detail-header h2 {
+  margin: 0;
+}
+
+.dashboard-canvas-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.canvas-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.canvas-toolbar button {
+  font-size: 0.75rem;
+  padding: 0.3rem 0.6rem;
+}
+
+.canvas-zoom-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: 0.25rem;
+  padding-left: 0.75rem;
+  border-left: 1px solid #2a2f3a;
+}
+
+.canvas-zoom-controls button {
+  font-size: 0.85rem;
+  padding: 0.3rem 0.55rem;
+  line-height: 1;
+}
+
+.canvas-zoom-reset {
+  min-width: 3.2rem;
+  font-size: 0.72rem !important;
+}
+
+/* Fixed, clipped box (not the browser's own document scroll) around .dashboard-canvas, so it can be panned
+ * and zoomed like the ER Diagram page instead of just growing the page underneath everything else. */
+.dashboard-canvas-viewport {
+  position: relative;
+  height: calc(100vh - 230px);
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid #2a2f3a;
+}
+
+.dashboard-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  border-radius: 8px;
+  background-image: radial-gradient(circle, #2a2f3a 1px, transparent 1px);
+  background-size: 24px 24px;
+  cursor: grab;
+}
+
+.dashboard-canvas:active {
+  cursor: grabbing;
+}
+
+.canvas-widget {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  outline: 2px solid transparent;
+  border-radius: 8px;
+}
+
+.canvas-widget-selected {
+  outline-color: var(--dash-accent, #2563eb);
+}
+
+/* Collapsed to nothing at rest for every widget type - it's just the drag handle, not information worth
+ * permanent space, so it only appears on hover. Taking it out of flow via position:absolute means the body
+ * below doesn't need to make room for it either way (no reserved gap when it's hidden). Still a real,
+ * clickable drag target the whole time - just visually silent until you're pointing at the widget. */
+.canvas-widget-titlebar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: move;
+  color: #6b7280;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  border-radius: 6px 6px 0 0;
+  opacity: 0;
+  background: transparent;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.canvas-widget:hover .canvas-widget-titlebar {
+  opacity: 1;
+  background: #1c2028cc;
+}
+
+.canvas-widget-titlebar:hover {
+  color: #9ca3af;
+  background: #232833;
+}
+
+.canvas-widget-body {
+  flex: 1;
+  min-height: 0;
+}
+
+.canvas-widget-body .widget-card {
+  height: 100%;
+  border-radius: 0 0 10px 10px;
+}
+
+/* Public dashboard viewer - no titlebar/drag handle, so the widget's own card gets fully rounded corners. */
+.canvas-widget-public {
+  border: 1px solid #2a2f3a;
+  border-radius: 8px;
+  background: var(--dash-bg, transparent);
+}
+
+.canvas-widget-body-public {
+  height: 100%;
+}
+
+.canvas-widget-body-public .widget-card {
+  height: 100%;
+  border-radius: 8px;
+}
+
+.public-dashboard-page {
+  min-height: 100vh;
+  padding: 1.5rem 2rem 3rem;
+  background: var(--dash-bg, #0f1115);
+}
+
+/* The dotted grid-snap pattern is an editing aid for the designer's drag/resize handles - a public viewer
+ * never drags anything, so it's just visual noise (and looked especially busy against a light background). */
+.public-dashboard-page .dashboard-canvas {
+  background-image: none;
+}
+
+.public-dashboard-page.public-dashboard-error,
+.public-dashboard-page.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 100vh;
+}
+
+.public-dashboard-header {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.public-dashboard-brand {
+  font-weight: 700;
+  color: var(--dash-accent, #2563eb);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.public-dashboard-header h1 {
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+.dashboard-view-edit-link {
+  margin-left: auto;
+  color: var(--dash-accent, #2563eb);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.public-dashboard-tabs {
+  margin-bottom: 1rem;
+}
+
+/* Below this width, the free-form absolutely-positioned canvas (built for a desktop-sized editing surface)
+ * stops trying to preserve each widget's exact pixel position/size - that would just force horizontal
+ * scrolling and shrink controls/text to unreadable sizes on a phone. Instead it reflows into a single
+ * full-width stacked column, in the same top-to-bottom reading order the widgets were arranged in on
+ * desktop (see `orderedWidgets` in PublicDashboardPage.tsx - this CSS only works because that file feeds
+ * widgets to the DOM in visual reading order; a static/flow layout follows DOM order, not the `top`/`left`
+ * values baked into each widget's now-overridden inline style). A fixed Page Settings canvas size is
+ * intentionally ignored here for the same reason - a phone screen isn't a print page. */
+@media (max-width: 768px) {
+  .public-dashboard-page {
+    padding: 1rem 0.75rem 2rem;
+  }
+
+  .public-dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .public-dashboard-header h1 {
+    font-size: 1.15rem;
+  }
+
+  .public-dashboard-tabs {
+    display: flex;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.25rem;
+  }
+
+  .public-dashboard-tabs button {
+    flex-shrink: 0;
+  }
+
+  .public-dashboard-page .dashboard-canvas {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  .public-dashboard-page .canvas-widget {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 260px;
+  }
+
+  .public-dashboard-page .canvas-widget-body,
+  .public-dashboard-page .canvas-widget-body-public {
+    height: auto;
+    min-height: 260px;
+  }
+
+  /* Shapes/text/images/embeds/filters don't need that 260px chart-sized floor - they should stay their
+   * own natural compact size (a filter pill, a short caption, a thin decorative line) even when reflowed. */
+  .public-dashboard-page .canvas-widget-bare-item {
+    min-height: auto;
+  }
+
+  .public-dashboard-page .canvas-widget-bare-item .canvas-widget-body {
+    min-height: auto;
+  }
+}
+
+.canvas-resize-handle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+}
+
+.canvas-resize-handle::after {
+  content: '';
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid #4b5563;
+  border-bottom: 2px solid #4b5563;
+}
+
+.widget-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+  gap: 1.25rem;
+}
+
+.widget-card {
+  /* --widget-bg/--widget-fg come from the dashboard theme's "Widget background" pick (see themeVars in
+   * DashboardDetailPage.tsx/PublicDashboardPage.tsx) - unset, these fall back to exactly today's colors.
+   * `color` is set (not just background) so plain descendant text - table cells, a Text widget's caption,
+   * anything without its own explicit color - inherits the right contrast automatically. */
+  background: var(--widget-bg, #161920);
+  color: var(--widget-fg, #cbd2dc);
+  border: 1px solid var(--widget-border, #21252f);
+  border-radius: 10px;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-height: 200px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.widget-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.widget-card-header h3 {
+  margin: 0;
+  font-size: 0.92em;
+  font-weight: 600;
+  color: var(--widget-fg, #d5d9e0);
+}
+
+.widget-card-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.widget-card-actions button {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  background: #3a3f4a;
+}
+
+.widget-card-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.widget-editor {
+  background: #161920;
+  border-radius: 8px;
+  padding: 1.25rem;
+  border: 1px solid #2563eb55;
+}
+
+.widget-editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.widget-editor-header h3 {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* .widget-editor-close.widget-editor-close / .chart-type-picker-header.chart-type-picker-header (class
+ * repeated, not a typo) - same ".dashboard-detail-page button" specificity issue documented above
+ * .qb-remove-btn. */
+.widget-editor-close.widget-editor-close {
+  background: transparent;
+  color: #9aa4b2;
+  padding: 0.1rem 0.5rem;
+  font-size: 1.1rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.widget-editor-close.widget-editor-close:hover {
+  color: #e5e7eb;
+  background: #232833;
+}
+
+.widget-editor-preview {
+  margin-top: 0.5rem;
+}
+
+/* Chart types gallery - collapsed shows the current selection, expanded shows every type as an icon
+ * tile grouped by category, matching Looker Studio's in-panel "Chart types" section. */
+.chart-type-picker {
+  margin-bottom: 0.75rem;
+  border: 1px solid #2a2f3a;
+  border-radius: 8px;
+  background: #161920;
+  overflow: hidden;
+}
+
+.chart-type-picker-header.chart-type-picker-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  background: transparent;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #e5e7eb;
+}
+
+.chart-type-picker-title {
+  flex: 1;
+  text-align: left;
+}
+
+.chart-type-picker-count {
+  background: #232833;
+  color: #9aa4b2;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+}
+
+.chart-type-picker-caret {
+  color: #7a8296;
+  font-size: 0.65rem;
+}
+
+.chart-type-picker-current {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem 0.75rem;
+  font-size: 0.85rem;
+  color: #cbd2dc;
+  cursor: pointer;
+}
+
+.chart-type-picker-body {
+  max-height: 340px;
+  overflow-y: auto;
+  padding: 0 0.6rem 0.6rem;
+  border-top: 1px solid #2a2f3a;
+}
+
+.chart-type-picker-category {
+  padding-top: 0.5rem;
+}
+
+.chart-type-picker-category-title {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #7a8296;
+  padding: 0.2rem 0.2rem 0.35rem;
+}
+
+.chart-type-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.3rem;
+}
+
+.chart-type-picker .insert-gallery-tile.selected {
+  background: #232833;
+  color: #e5e7eb;
+}
+
+.chart-type-picker .insert-gallery-tile.selected .insert-gallery-tile-icon {
+  border-color: #2563eb;
+}
+
+.widget-editor-tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #2a2f3a;
+}
+
+.widget-editor-tabs button {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: 0.5rem 0.9rem;
+  color: #9aa4b2;
+}
+
+.widget-editor-tabs button.active {
+  color: #e5e7eb;
+  border-bottom-color: #2563eb;
+}
+
+.widget-editor-section {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #2a2f3a;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* .form-grid is a 2-column grid; a checkbox label or note long enough to want its own line (rather than
+ * being squeezed into one ~half-width column, which is what forced the whole grid wider than the docked
+ * panel and caused horizontal scrolling) spans both columns instead. */
+.form-grid-full {
+  grid-column: 1 / -1;
+}
+
+.bucket-ranges-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bucket-ranges-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.5rem;
+  border: 1px solid #2a2f3a;
+  border-radius: 6px;
+}
+
+/* Stacked (label+remove on top, min/max below) rather than one wide row - the docked properties panel is
+ * only ~350px usable, and a single row of label + two number inputs + a remove button never fit without
+ * forcing horizontal scroll. */
+.bucket-range-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid #2a2f3a;
+}
+
+.bucket-range-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.bucket-range-row-top {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.bucket-range-row-top input {
+  flex: 1;
+  min-width: 0;
+}
+
+.bucket-range-remove {
+  flex: 0 0 auto;
+  width: 1.6rem;
+  height: 1.6rem;
+  padding: 0;
+  line-height: 1;
+  font-size: 1rem;
+  background: #3a3f4a;
+}
+
+.bucket-range-bounds {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.bucket-range-bounds input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Field drop zones - wrap the Setup form's column pickers so a field dragged from the Data panel can be
+ * dropped directly onto them, matching Looker Studio's drag-a-field-into-a-slot interaction. */
+.field-drop-zone {
+  border-radius: 4px;
+  transition: background-color 0.1s ease;
+}
+
+.field-drop-zone.drag-over {
+  background: rgba(37, 99, 235, 0.18);
+  outline: 1.5px dashed #2563eb;
+}
+
+.related-table-suggestions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  grid-column: 1 / -1;
+}
+
+.related-table-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.related-table-chip {
+  background: #1a1d24;
+  border: 1px solid #2a2f3a;
+  color: #9db4f0;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+}
+
+.related-table-chip:hover {
+  background: #232833;
+  border-color: #2563eb;
+}
+
+/* Data panel - a Looker-Studio-style searchable, draggable list of every field the widget's current
+ * query actually produces, grouped by source (or "Blended Data (n)" when the widget blends sources). */
+.data-fields-panel {
+  display: flex;
+  flex-direction: column;
+  background: #161920;
+  border: 1px solid #2a2f3a;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.data-fields-panel-header {
+  padding: 0.6rem 0.75rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+  border-bottom: 1px solid #2a2f3a;
+}
+
+.data-fields-search {
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid #2a2f3a;
+}
+
+.data-fields-search input {
+  width: 100%;
+}
+
+.data-fields-hint {
+  padding: 0.4rem 0.6rem 0;
+  font-size: 0.72rem;
+}
+
+.extra-blend-row {
+  margin-top: 0.5rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed #2a2f3a;
+}
+
+.data-fields-groups {
+  overflow-y: auto;
+  padding: 0.4rem;
+}
+
+.data-fields-empty {
+  padding: 0.5rem;
+}
+
+.data-fields-group-title {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #7a8296;
+  padding: 0.4rem 0.4rem 0.2rem;
+}
+
+.data-field-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 4px;
+  cursor: grab;
+  font-size: 0.82rem;
+}
+
+.data-field-row:hover {
+  background: #232833;
+}
+
+.data-field-row:active {
+  cursor: grabbing;
+}
+
+.field-type-icon {
+  flex: 0 0 auto;
+  font-size: 0.65rem;
+  font-weight: 700;
+  min-width: 26px;
+  text-align: center;
+}
+
+.data-field-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kpi-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 0.5rem;
+}
+
+.kpi-value {
+  font-size: 2.5em;
+  font-weight: 700;
+  color: var(--widget-fg, #e4e6eb);
+}
+
+.kpi-label {
+  font-size: 0.85em;
+  color: var(--widget-muted, #9aa4b2);
+}
+
+.gauge-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.gauge-value {
+  font-size: 1.75rem;
+  margin-top: -2.5rem;
+}
+
+/* ---- Static content widgets ---- */
+
+.widget-label {
+  width: 100%;
+  padding: 0.5rem;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.widget-image-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.widget-image {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.widget-iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 60px;
+  border: none;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.widget-shape-svg {
+  width: 100%;
+  height: 100%;
+  min-height: 40px;
+  display: block;
+  overflow: visible;
+}
+
+/* Shapes and filter controls render bare - no card background/border/padding, like a PowerPoint autoshape
+ * or a Looker Studio toolbar filter pill sitting directly on the canvas rather than inside a chrome-y box.
+ * Deliberately does NOT set align-items here: the base .widget-card rule is flex-direction:column, so
+ * align-items controls the *horizontal* axis in this container - centering it (as an earlier version of
+ * this rule did) shrinks .widget-card-body down to its content's natural width and centers that, instead
+ * of stretching it to fill the resize box. Left at the flex default (stretch), .widget-card-body always
+ * fills exactly what the user resized the widget to - same as every other widget type - and centers its
+ * own content within that via the rule below. */
+.widget-card-bare {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  min-height: auto;
+  position: relative;
+  display: flex;
+}
+
+.widget-card-bare .widget-card-body {
+  /* stretch (not center) so content without its own explicit height - the filter pill/input controls -
+   * actually grows to fill the resize box vertically instead of staying pinned at natural content height
+   * while the box grows around it. Shapes/text/images/embeds are unaffected either way since they already
+   * set explicit width/height:100% of their own, which always wins over a flex parent's align-items. */
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  width: 100%;
+  overflow: visible;
+}
+
+.widget-card-bare-actions {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 5;
+  display: flex;
+  gap: 0.3rem;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  pointer-events: none;
+}
+
+.widget-card-bare:hover .widget-card-bare-actions {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.widget-card-bare-actions button {
+  font-size: 0.7rem;
+  padding: 0.2rem 0.45rem;
+  background: #12141aee;
+  border: 1px solid #2a2f3a;
+}
+
+/* Shape-kind picker inside the properties panel - reuses the insert-gallery tile look. */
+.shape-kind-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.3rem;
+}
+
+/* ---- Filter controls - toolbar-style rounded pills, matching Looker Studio's filter bar ---- */
+
+.pill-dropdown {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+/* button.pill-dropdown-trigger (not just .pill-dropdown-trigger) - needs to out-specificity the designer's
+ * generic ".dashboard-detail-page button" toolbar-button rule (which otherwise wins and paints every pill
+ * with the dashboard accent color instead of its own --widget-bg, since this is literally a <button>). */
+button.pill-dropdown-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  height: 100%;
+  background: var(--widget-bg, #1a1d24);
+  border: 1px solid var(--widget-border, #2a2f3a);
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.82em;
+  color: var(--widget-fg, #cbd2dc);
+}
+
+.pill-dropdown-trigger:hover,
+.pill-dropdown-trigger.open {
+  border-color: #2563eb;
+}
+
+.pill-dropdown-trigger.active {
+  border-color: #2563eb;
+  background: #1c2540;
+  color: #e5e7eb;
+}
+
+.pill-dropdown-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pill-dropdown-caret {
+  font-size: 0.6em;
+  color: var(--widget-muted, #7a8296);
+  flex-shrink: 0;
+}
+
+.pill-dropdown-panel {
+  /* Portaled to document.body and positioned in viewport coordinates (see PillDropdown.tsx) so it floats
+   * freely over other widgets instead of being clipped by the trigger's scrollable ancestor. PillDropdown
+   * copies the trigger's own resolved --widget-* values onto this element as inline custom properties
+   * (the portal is otherwise outside the widget card's DOM subtree, so plain inheritance can't reach it),
+   * so these var() reads pick up the widget's real color regardless of where the panel actually renders. */
+  position: fixed;
+  z-index: 9999;
+  min-width: 220px;
+  max-width: 320px;
+  background: var(--widget-bg, #1a1d24);
+  border: 1px solid var(--widget-border, #2a2f3a);
+  border-radius: 10px;
+  padding: 0.4rem;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.pill-dropdown-list {
+  display: flex;
+  flex-direction: column;
+  max-height: 260px;
+  overflow-y: auto;
+  gap: 0.1rem;
+}
+
+.pill-dropdown-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: left;
+  background: transparent;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  color: var(--widget-fg, #cbd2dc);
+  width: 100%;
+}
+
+button.pill-dropdown-option:hover {
+  background: var(--widget-hover, #232833);
+}
+
+.pill-dropdown-option.selected {
+  background: #1c2540;
+  color: #93b4fb;
+  font-weight: 600;
+}
+
+.pill-dropdown-empty {
+  display: block;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.78rem;
+}
+
+.pill-input-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  height: 100%;
+  background: var(--widget-bg, #1a1d24);
+  border: 1px solid var(--widget-border, #2a2f3a);
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+}
+
+.pill-input-group:focus-within {
+  border-color: #2563eb;
+}
+
+.pill-input-label {
+  font-size: 0.76em;
+  color: var(--widget-muted, #7a8296);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.pill-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 0.1rem 0;
+  font-size: 0.82em;
+  color: var(--widget-fg, #e5e7eb);
+  min-width: 60px;
+}
+
+.pill-input:focus {
+  outline: none;
+}
+
+.pill-input-narrow {
+  flex: 0 0 56px;
+}
+
+.filter-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+/* Sits inline in ResultsGrid's own summary row (passed in as its `footer`) rather than as a second
+ * bordered block underneath it - compact "1-25/25 ‹ ›"-style cluster, matching Looker Studio's table pager. */
+.widget-table-pager {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: #9aa4b2;
+}
+
+/* Table-widget-only overrides for elements this component also renders outside a dashboard (SQL Editor,
+ * Query Builder, Data Browser) - scoped under .widget-card-body so those other pages keep their own fixed
+ * dark styling untouched, and only the dashboard TABLE widget itself follows the widget-background theme.
+ * The nested dark box is dropped entirely (background:transparent) since the outer .widget-card is already
+ * themed the same color - a second box-within-a-box just duplicated the same background pointlessly. */
+/* Fill whatever height the widget actually has on the canvas (its own resizable box) instead of
+ * capping at 50vh regardless of size - the 50vh cap only makes sense for the SQL Editor/Query
+ * Builder/Data Browser's fixed-layout results panel, not a widget the user can freely resize. */
+.widget-card-body .result-grid-wrapper {
+  background: transparent;
+  padding: 0;
+  max-height: none;
+  height: 100%;
+}
+
+.widget-card-body .result-grid-scroll {
+  flex: 1;
+}
+
+.widget-card-body .result-grid-summary,
+.widget-card-body .widget-table-pager,
+.widget-card-body .result-grid-index-col {
+  color: var(--widget-muted, #9aa4b2);
+}
+
+.widget-card-body .widget-table-pager button {
+  color: var(--widget-fg, #cbd2dc);
+}
+
+/* Recharts inlines each Legend item's own text in its series color (style="color: ...") rather than
+ * inheriting the ambient text color - readable on this app's original dark theme (the series colors are all
+ * bright), but once the widget background itself can be customized that same fixed color can end up
+ * low-contrast or clashing. `!important` is required here since it has to beat an inline style, not just
+ * another stylesheet rule. Pie/Donut's on-slice value labels have the same "own hardcoded color" issue. */
+.widget-card-body .recharts-legend-item-text {
+  color: var(--widget-fg, #cbd2dc) !important;
+}
+
+.widget-card-body .recharts-pie-label-text {
+  fill: var(--widget-fg, #cbd2dc) !important;
+}
+
+.widget-table-pager button {
+  background: transparent;
+  border: none;
+  color: #cbd2dc;
+  padding: 0.1rem 0.3rem;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.widget-table-pager button:hover:not(:disabled) {
+  color: #e5e7eb;
+}
+
+.widget-table-pager button:disabled {
+  color: #454b57;
+  cursor: not-allowed;
+}
+
+.widget-filter-badge {
+  margin-top: 0.5rem;
+  font-size: 0.72rem;
+  color: #2563eb;
+  background: #2563eb1a;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  display: inline-block;
+}
